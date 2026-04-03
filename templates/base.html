@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMetrics Intelligence</title>
+    <style>
+        /* Base Styling & Background Grid */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4fdf4;
+            background-image: 
+                linear-gradient(rgba(46, 125, 50, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(46, 125, 50, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        /* Glassmorphism Dashboard Container */
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(46, 125, 50, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigation */
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Rounded Rectangular Green Buttons with Hover Up */
+        .nav-btn {
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+        }
+
+        .nav-btn:hover {
+            background-color: #2e7d32;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Animations for Content */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-content {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #4caf50;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Tables and Images */
+        img { max-width: 100%; height: auto; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #e8f5e9; color: #2e7d32; }
+
+        /* SCROLLABLE TABLES CSS */
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+
+        /* Keeps the headers glued to the top when scrolling */
+        .table-container th {
+            position: sticky;
+            top: 0;
+            background-color: #e8f5e9;
+            z-index: 1;
+            box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <h1>EcoMetrics: AI-Powered RFM Intelligence</h1>
+        
+        <div class="navbar">
+            <a href="/" class="nav-btn">Data Overview</a>
+            <a href="/rfm" class="nav-btn">RFM Information</a>
+            <a href="/scatter" class="nav-btn">Scatter Plot</a>
+            <a href="/histogram" class="nav-btn">Histogram</a>
+            <a href="/vip" class="nav-btn">VIP Data</a>
+            <a href="/pivot" class="nav-btn">Pivot Data</a>
+        </div>
+
+        <div class="animated-content">
+            {% block content %}
+            <div class="info-card">
+                <h2>Raw Dataset Overview</h2>
+                <p><strong>Shape:</strong> The dataset contains <b>{{ shape[0] }}</b> rows and <b>{{ shape[1] }}</b> columns.</p>
+                <p>Before applying AI segmentation, it is crucial to understand the cleanliness and structure of the underlying data.</p>
+            </div>
+
+            <div class="info-card">
+                <h2>Data Types & Null Distribution (.info)</h2>
+                <p>This table visualizes missing values and data types to guide our Pandas cleaning functions.</p>
+                <div class="table-container">
+                    {{ info_table | safe }}
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>Raw Dataset Preview</h2>
+                <p>Scrollable view of the initial uncleaned transaction data.</p>
+                <div class="table-container" style="max-height: 500px;">
+                    {{ raw_table | safe }}
+                </div>
+            </div>
+            {% endblock %}
+        </div>
+    </div>
+
+</body>
+</html>

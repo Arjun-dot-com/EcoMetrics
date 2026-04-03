@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-card">
+    <h2>Frequency vs. Monetary Distribution</h2>
+    <p><strong>What this shows:</strong> This scatter plot maps our customers by their order count and total spend. The size and color of the bubbles represent Recency—larger, cooler-colored bubbles are our most recent shoppers.</p>
+    <p><strong>The Strategy:</strong> Look for the dense clusters. Customers in the top right are our Champions. High-frequency but low-monetary customers (bottom right) are prime targets for product up-selling.</p>
+</div>
+<div style="text-align: center;">
+    <img src="{{ plot_url }}" alt="Scatter Plot">
+</div>
+{% endblock %}

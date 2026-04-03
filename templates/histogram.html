@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-card">
+    <h2>Log-Scale Revenue Distribution</h2>
+    <p><strong>Why Log-Scale?</strong> E-commerce data is heavily skewed. A few customers spend thousands, while most spend very little. A standard graph would be unreadable. The log-scale allows us to see the exact distribution of normal orders alongside massive wholesale purchases.</p>
+</div>
+<div style="text-align: center;">
+    <img src="{{ plot_url }}" alt="Histogram">
+</div>
+{% endblock %}

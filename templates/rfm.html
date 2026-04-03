@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-card">
+    <h2>RFM Segmentation Results 🎯</h2>
+    <p><strong>How it works:</strong> RFM evaluates customer behavior based on three metrics: <b>Recency</b> (days since last order), <b>Frequency</b> (total distinct orders), and <b>Monetary</b> (total lifetime spend).</p>
+    <p><strong>Why we use it:</strong> By mathematically grouping customers based on these habits, we can deploy highly personalized AI-driven retention campaigns instead of generic mass marketing.</p>
+</div>
+
+<div class="info-card">
+    <h2>Customer Segmentation Data</h2>
+    <p>Scroll to see the RFM scores, normalizations, and assigned segments per CustomerID.</p>
+    <div class="table-container" style="max-height: 600px;">
+        {{ rfm_table | safe }}
+    </div>
+</div>
+{% endblock %}

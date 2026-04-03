@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-card">
+    <h2>Geo-Spatial Category Performance</h2>
+    <p><strong>What this tells us:</strong> This cross-tabulates Total Revenue by Country and the top-level Product Category. (Showing top 15 regions).</p>
+    <p><strong>Where to use it:</strong> This is a goldmine for dynamic website merchandising. If a user logs in from Germany, the homepage should automatically feature the categories that are statistically proven to sell best in that region.</p>
+</div>
+
+<div style="overflow-x: auto;">
+    {{ table | safe }}
+</div>
+{% endblock %}

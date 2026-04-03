@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-card">
+    <h2>Top 5% VIP Customer Profile 👑</h2>
+    <p><strong>How they were found:</strong> Using NumPy fancy indexing, we isolated the 95th percentile of spenders. These customers require "white-glove" treatment and zero discounting to retain.</p>
+    <p><strong>What they buy:</strong> Below are the highest-volume items purchased exclusively by this elite segment, informing our premium inventory planning.</p>
+</div>
+
+<h3>Top Products by Quantity</h3>
+<table>
+    <tr>
+        <th>Product Description</th>
+        <th>Total Quantity Bought by VIPs</th>
+    </tr>
+    {% for product, quantity in products.items() %}
+    <tr>
+        <td>{{ product }}</td>
+        <td>{{ quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
