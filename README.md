@@ -18,4 +18,4 @@ EcoMetrics is a full-stack data analytics dashboard built to analyze e-commerce 
 
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/YourUsername/EcoMetrics.git](https://github.com/YourUsername/EcoMetrics.git)
+   git clone [https://github.com/Arjun-dot-com/EcoMetrics.git](https://github.com/Arjun-dot-com/EcoMetrics.git)
